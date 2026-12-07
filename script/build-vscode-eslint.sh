@@ -8,7 +8,7 @@ mkdir -p $DIR/../dist
 
 # clone
 cd $DIR/../tmp
-git clone --depth=1 git@github.com:Microsoft/vscode-eslint vscode-eslint
+git clone --depth=1 https://github.com/microsoft/vscode-eslint.git vscode-eslint
 
 # pull
 cd $DIR/../tmp/vscode-eslint
@@ -18,8 +18,8 @@ git pull --rebase
 
 # install and compile
 cd $DIR/../tmp/vscode-eslint
-pnpm install
-pnpm run compile
+npm ci
+npm run compile
 
 # copy to dist
 cd $DIR/..

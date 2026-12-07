@@ -58,6 +58,14 @@ language client's preferred transport). These files are **not native binaries**.
 The build bundles statically imported JavaScript; servers that load other files
 or optional modules dynamically may still need those files at runtime.
 
+### GitHub release
+
+In GitHub Actions, run **Release single-file servers** using **Run workflow**.
+Choose the branch/commit to release and enter a new tag (for example `v4.10.0`).
+The workflow builds the upstream servers, bundles the five launchers, and creates
+a GitHub release with the `dist/vscode-*-language-server` files attached. The tag
+points to the workflow's selected commit; an existing tag is rejected.
+
 # LICENSE
 
 This package licensed under the MIT.

@@ -8,7 +8,7 @@ mkdir -p $DIR/../dist
 
 # clone
 cd $DIR/../tmp
-git clone --depth=1 git@github.com:Microsoft/vscode vscode
+git clone --depth=1 https://github.com/microsoft/vscode.git vscode
 
 # pull
 cd $DIR/../tmp/vscode
