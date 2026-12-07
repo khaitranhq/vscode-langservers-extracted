@@ -1,5 +1,5 @@
 const path = require('path');
-const execSync = require('child_process').execSync;
+const execFileSync = require('child_process').execFileSync;
 const semver = require('semver')
 
 const deps = {};
@@ -38,9 +38,8 @@ Object.entries(deps).forEach(([package, versions]) => {
   if (versions.length != 1) {
     console.error(`${package} has multiple versions (${versions}). ${version} is selected.`);
   }
-  execSync(version === '0.0.0' ? `npm i -S ${package}` : `npm i -S ${package}@">=${version}"`, {
+  execFileSync('npm', ['i', '-S', version === '0.0.0' ? package : `${package}@>=${version}`], {
     cwd: path.resolve(__dirname, '../'),
     stdio: 'inherit'
   });
 });
-

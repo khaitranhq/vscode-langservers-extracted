@@ -1,0 +1,4 @@
+allowBuilds:
+  core-js: true
+overrides:
+  "external-editor>tmp": "^0.2.6"

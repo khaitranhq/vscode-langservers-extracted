@@ -28,7 +28,7 @@
     "clean": "rimraf {lib,dist}/*",
     "update": "yarn clean && ./script/build.sh && node ./script/depcheck.js",
     "release": "np --no-yarn",
-    "test": "echo 1"
+    "test": "node --test test/*.test.js"
   },
   "author": "hrsh7th",
   "license": "MIT",
