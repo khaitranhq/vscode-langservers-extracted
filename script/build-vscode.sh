@@ -16,10 +16,10 @@ git clean -fd
 git checkout .
 git pull --rebase
 
-# npm install
+# install and compile
 cd $DIR/../tmp/vscode
-yarn
-yarn compile
+pnpm install
+pnpm run compile
 
 # copy to dist
 cd $DIR/..
@@ -39,4 +39,3 @@ npx babel ./dist/json-language-server --out-dir ./lib/json-language-server/
 mkdir -p ./dist/markdown-language-server
 cp -r ./tmp/vscode/extensions/markdown-language-features/server/out/* ./dist/markdown-language-server/
 npx babel ./dist/markdown-language-server --out-dir ./lib/markdown-language-server/
-

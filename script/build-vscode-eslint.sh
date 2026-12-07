@@ -16,11 +16,10 @@ git clean -fd
 git checkout .
 git pull --rebase
 
-# npm install
+# install and compile
 cd $DIR/../tmp/vscode-eslint
-yarn --ignore-scripts
-yarn
-yarn compile
+pnpm install
+pnpm run compile
 
 # copy to dist
 cd $DIR/..
@@ -28,4 +27,3 @@ cd $DIR/..
 mkdir -p ./dist/eslint-language-server
 cp -r ./tmp/vscode-eslint/server/out/* ./dist/eslint-language-server/
 npx babel ./dist/eslint-language-server --out-dir ./lib/eslint-language-server/
-
